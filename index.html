@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RBI Office Attendant Result Checker</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <div class="glass-card" id="main-card">
+      
+      <!-- Form View -->
+      <div id="form-view">
+        <div class="header">
+          <div class="logo">₹</div>
+          <h1 class="title">RBI Attendant</h1>
+          <p class="subtitle">Result Checker 2026</p>
+        </div>
+
+        <form id="result-form">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="name" class="form-input" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Mobile Number</label>
+            <input type="tel" id="mobile" class="form-input" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" title="10 digit mobile number" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Roll Number</label>
+            <input type="text" id="roll" class="form-input" placeholder="10-digit roll number" pattern="[0-9]{10}" title="10 digit roll number" required />
+          </div>
+
+          <p id="error-msg" style="color: var(--error); font-size: 0.85rem; margin-top: 0.5rem; display: none;"></p>
+
+          <button type="submit" id="submit-btn" class="btn-submit">
+            <span id="btn-text">Check Result</span>
+            <div id="loader" class="loader" style="display: none;"></div>
+          </button>
+        </form>
+      </div>
+
+      <!-- Result View -->
+      <div id="result-view" class="result-container" style="display: none;">
+        
+        <div id="result-success" style="display: none;">
+          <div class="result-icon icon-success">✓</div>
+          <h2 class="result-title title-success">Qualified!</h2>
+          <p class="subtitle">Congratulations, you have cleared the exam.</p>
+        </div>
+
+        <div id="result-error" style="display: none;">
+          <div class="result-icon icon-error">✕</div>
+          <h2 class="result-title title-error">Not Qualified</h2>
+          <p class="subtitle">We're sorry, your roll number is not in the list.</p>
+        </div>
+
+        <div class="result-details">
+          <div class="detail-row">
+            <span class="detail-label">Name</span>
+            <span class="detail-value" id="res-name"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Roll No.</span>
+            <span class="detail-value" id="res-roll"></span>
+          </div>
+        </div>
+
+        <button type="button" id="reset-btn" class="btn-submit btn-reset">
+          Check Another Result
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
